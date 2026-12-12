@@ -49,6 +49,11 @@ section.score .row{background:#ffffff14;border:1px solid #ffffff1f}
 section.score .row.first{background:linear-gradient(135deg,#ffe08a,#f3b632);color:#4a1236;border:0}
 section.score .row .pt{color:#ffd66b}section.score .row.first .pt{color:#4a1236}
 .cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:50;pointer-events:none;animation:cf 1.8s ease-in forwards}
+section.score .share{margin:18px 0 6px;text-align:center}
+.sharebtn{font-size:18px;padding:12px 26px;min-height:52px;background:linear-gradient(135deg,#ffd66b,#f3b632);color:#4a1236;box-shadow:0 6px 18px #f3b63255}
+#sharemsg{margin:10px 0 0;font-size:14px;color:#ffe3f0}
+#shareimg{display:block;width:min(320px,80%);margin:12px auto 0;border-radius:16px;box-shadow:0 8px 24px #0006}
+#shareimg[hidden]{display:none}
 @keyframes cf{to{transform:translate(var(--x),105vh) rotate(720deg)}}
 </style>
 </head>
@@ -141,6 +146,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:16px}
   <h2>Le classement des joueurs</h2>
   <p id="scorehint"></p>
   <div class="rows" id="rows"></div>
+  <div class="share"><button class="btn sharebtn" id="shareb" type="button">📸 Partager mes pronos</button><p id="sharemsg"></p><img id="shareimg" alt="Image de mes pronostics" hidden></div>
   <div class="rules">Points : 1 par Miss trouvée dans le Top 15 · 2 par Miss dans le Top 5 · 5 pour la bonne Miss France · 1 par dauphine à la bonne place.</div>
 </div></section>
 <footer>Liste des candidates d’après la presse (Konbini). Les pronostics sont partagés en direct avec tous ceux qui ont l’adresse. <button class="btn ghost" id="quit" type="button">Changer de prénom</button></footer>
@@ -265,6 +271,51 @@ $("code").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();
 $("reset").addEventListener("click",()=>{if(!editable())return;target()[step]=[];clean(target());if(view==="off")offDirty=Date.now();else keep();render();push()});
 $("quit").addEventListener("click",()=>{me="";mine=blank();view="off";keep();msg("Entre ton prénom pour jouer.");render()});
 msg(me?"":"Entre ton prénom pour jouer.");
+
+function myScore(){
+  const o=srv.off,p=mine;if(!(o.t15.length||o.t5.length||o.rank.length))return null;
+  const sc=q=>{let w=0,d=0;q.rank.forEach((id,k)=>{if(o.rank[k]===id){k?d++:w=1}});return q.t15.filter(i=>o.t15.includes(i)).length+2*q.t5.filter(i=>o.t5.includes(i)).length+5*w+d};
+  const all=Object.entries(srv.players).map(([n,q])=>[n,sc(n===me?mine:q)]);if(!srv.players[me])all.push([me,sc(mine)]);
+  all.sort((a,b)=>b[1]-a[1]);const pt=sc(p);return{pt,rank:all.findIndex(a=>a[1]===pt)+1,n:all.length};
+}
+async function makeImage(){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#ff7eb6");gr.addColorStop(.45,"#ff4f9a");gr.addColorStop(1,"#7a1450");g.fillStyle=gr;g.fillRect(0,0,W,H);
+  for(let k=0;k<90;k++){g.fillStyle=k%3?"#ffffff":"#ffe08a";g.globalAlpha=.25+Math.random()*.6;g.beginPath();g.arc(Math.random()*W,Math.random()*H,1+Math.random()*3,0,7);g.fill()}g.globalAlpha=1;
+  const crown=(x,y,s)=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle="#ffd66b";g.strokeStyle="#fff";g.lineWidth=3;g.lineJoin="round";g.beginPath();g.moveTo(4,44);g.lineTo(8,14);g.lineTo(20,28);g.lineTo(32,6);g.lineTo(44,28);g.lineTo(56,14);g.lineTo(60,44);g.closePath();g.fill();g.stroke();g.fillStyle="#f2b632";g.fillRect(4,42,56,8);g.fillStyle="#ff4f9a";g.beginPath();g.arc(32,32,4.5,0,7);g.fill();g.restore()};
+  crown(W/2-80,40,2.5);crown(W/2-200,80,1.4);crown(W/2+110,80,1.4);
+  g.textAlign="center";g.fillStyle="#fff";g.font='96px "Great Vibes", cursive';g.fillText("Miss France 2027",W/2,265);
+  g.font='700 40px Quicksand, sans-serif';g.fillStyle="#ffe08a";g.fillText("Les pronos de "+me,W/2,330);
+  const box=(x,y,w,h)=>{g.fillStyle="#ffffff26";g.beginPath();g.roundRect(x,y,w,h,28);g.fill()};
+  box(60,370,W-120,430);g.textAlign="left";
+  const RK=["👑 Miss France","1re dauphine","2e dauphine","3e dauphine","4e dauphine"];
+  for(let k=0;k<5;k++){const id=mine.rank[k],y=430+k*76;
+    g.font=k?'600 30px Quicksand, sans-serif':'700 34px Quicksand, sans-serif';g.fillStyle=k?"#ffe3f0":"#ffd66b";g.fillText(RK[k],100,y);
+    g.font=k?'700 36px Quicksand, sans-serif':'700 44px Quicksand, sans-serif';g.fillStyle="#fff";g.textAlign="right";g.fillText(id!=null?"Miss "+C[id][0]:"—",W-100,y+(k?0:4));g.textAlign="left"}
+  g.font='700 28px Quicksand, sans-serif';g.fillStyle="#ffd66b";g.fillText("Mon Top 15",100,815+40);
+  box(60,870,W-120,310);g.font='600 25px Quicksand, sans-serif';g.fillStyle="#fff";
+  mine.t15.forEach((id,k)=>{const col=k%2,row=Math.floor(k/2);let t="Miss "+C[id][0];while(g.measureText(t).width>440)t=t.slice(0,-2)+"…";g.fillText(t,100+col*460,912+row*34)});
+  if(!mine.t15.length){g.fillText("Pas encore choisi",100,915)}
+  const sc=myScore();g.textAlign="center";
+  if(sc){g.fillStyle="#ffd66b";g.beginPath();g.roundRect(W/2-300,1195,600,84,42);g.fill();g.fillStyle="#4a1236";g.font='700 40px Quicksand, sans-serif';g.fillText(sc.pt+" points · "+(sc.rank===1?"1er 🏆":sc.rank+"e")+" sur "+sc.n,W/2,1251)}
+  else{g.fillStyle="#fff";g.font='600 30px Quicksand, sans-serif';g.fillText("Rendez-vous ce soir sur TF1 ✨",W/2,1245)}
+  g.font='600 24px Quicksand, sans-serif';g.fillStyle="#ffe3f0";g.fillText(location.host+location.pathname,W/2,1320);
+  return cv;
+}
+$("shareb").addEventListener("click",async()=>{
+  if(!me){$("sharemsg").textContent="Entre d’abord ton prénom en haut de la page.";return}
+  $("sharemsg").textContent="Création de l’image…";
+  const cv=await makeImage();const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  const file=new File([blob],"mes-pronos-miss-france-2027.png",{type:"image/png"});
+  const url=URL.createObjectURL(blob);$("shareimg").src=url;$("shareimg").hidden=false;
+  const txt="Mes pronos Miss France 2027 👑 Fais les tiens : "+location.href.split("?")[0];
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});$("sharemsg").textContent="✓ Partagé !";return}
+  }catch(e){if(e.name==="AbortError"){$("sharemsg").textContent="";return}}
+  const a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  $("sharemsg").textContent="Image téléchargée. Tu peux aussi appuyer longuement dessus pour l’enregistrer, puis la publier.";
+});
 render();poll();setInterval(poll,3000);
 }
 </script>
