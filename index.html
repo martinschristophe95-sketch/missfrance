@@ -17,6 +17,40 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* --- Habillage girly --- */
+header{padding:22px 16px 30px;background:radial-gradient(120% 90% at 50% 0%,#ff9cc8 0,#ff4f9a 55%,#d81b72 100%)}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 20%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 90% 35%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 50% 85%,#ffe08a 0 1.5px,transparent 2.5px),radial-gradient(circle at 25% 60%,#ffe08a 0 1px,transparent 2px);background-size:140px 120px;animation:tw 3s ease-in-out infinite alternate;pointer-events:none}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.crowns svg:nth-child(2){animation:fl 3.5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-5px) rotate(-3deg)}}
+h1{background:linear-gradient(180deg,#fff 40%,#ffe7a3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px #9c1d5a66);text-shadow:none;padding:0 .1em}
+.sub{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:4px 14px;font-size:15px;backdrop-filter:blur(4px)}
+.bar{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:0;box-shadow:0 6px 18px -12px #ff4f9a88}
+.chip{box-shadow:0 2px 8px #ff4f9a22}
+.chip.on{background:linear-gradient(135deg,#ff7eb6,#ff4f9a)}
+.chip.off.on{background:linear-gradient(135deg,#f3cf6b,#d4a23a)}
+.step{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--pink2)}
+.step.on{background:linear-gradient(135deg,#ff7eb6,#ff4f9a);border-color:transparent}
+.step .pg{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);border-radius:0 3px 3px 0;transition:width .3s}
+.grid{gap:14px 12px;padding-top:6px}
+.c{background:var(--card);border-radius:20px;padding:14px 12px 12px;min-height:92px;box-shadow:0 4px 14px #ff4f9a1c;overflow:visible}
+.c .r{display:inline-block;max-width:100%;background:linear-gradient(90deg,#ff4f9a,#ff8cc4 60%,#ff4f9a);color:#fff;font-size:14px;line-height:1.2;padding:5px 10px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 2px 6px #c2185b44;letter-spacing:.01em}
+.c .n{color:var(--ink);font-size:15px;font-weight:700;margin-top:9px}
+.c.sel{border-color:var(--pink);background:linear-gradient(160deg,var(--card) 30%,var(--pink2));box-shadow:0 6px 18px #ff4f9a44}
+.c.sel .r{background:linear-gradient(90deg,#d4a23a,#f6dc8a 55%,#d4a23a);color:#5a3a00}
+.c .tag{top:-11px;right:-4px;box-shadow:0 2px 8px #ff4f9a55}
+.c.win{background:linear-gradient(160deg,#fff6d6,#ffe08a);border-color:var(--gold)}
+.c.win .n{color:#5a3a00}
+.c.win::after{content:"👑";position:absolute;left:-8px;top:-16px;font-size:26px;transform:rotate(-18deg)}
+section.score{background:linear-gradient(180deg,#4a1236,#2a0f1e);color:#ffe3f0}
+section.score h2{font-size:48px;color:#ffd66b}
+section.score .row{background:#ffffff14;border:1px solid #ffffff1f}
+section.score .row.first{background:linear-gradient(135deg,#ffe08a,#f3b632);color:#4a1236;border:0}
+section.score .row .pt{color:#ffd66b}section.score .row.first .pt{color:#4a1236}
+.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:50;pointer-events:none;animation:cf 1.8s ease-in forwards}
+@keyframes cf{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+</style>
 </head>
 <body>
 
@@ -161,8 +195,8 @@ function render(){
     `<button class="chip off ${view==="off"?"on":""}" data-p="off" type="button">⭐ Officiel</button>`;
   $("join").hidden=!!me;
   $("codebox").hidden=!(view==="off"&&!code);
-  const st=[["t15","Top 15",p.t15.length+"/15"],["t5","Top 5",p.t5.length+"/5"],["rank","Podium",p.rank.length+"/5"]];
-  $("steps").innerHTML=st.map(([k,l,c])=>`<button class="step ${step===k?"on":""}" data-s="${k}" type="button">${l}<small>${c}</small></button>`).join("");
+  const st=[["t15","Top 15",p.t15.length,15],["t5","Top 5",p.t5.length,5],["rank","Podium",p.rank.length,5]];
+  $("steps").innerHTML=st.map(([k,l,n,m])=>`<button class="step ${step===k?"on":""}" data-s="${k}" type="button">${l}<small>${n}/${m}</small><i class="pg" style="width:${n/m*100}%"></i></button>`).join("");
   let list=C.map((_,i)=>i),h;
   const who=view==="me"?"toi":view==="off"?"les vrais résultats":view;
   if(step==="t15")h=ed?`Choisis 15 Miss pour ${who} (${p.t15.length}/15).`:`Top 15 de ${who}.`;
@@ -192,7 +226,7 @@ function scores(){
     return{n,a,b,w,pt:a+2*b+5*w+d,pick:p.rank[0]};
   }).sort((x,y)=>y.pt-x.pt||x.n.localeCompare(y.n));
   $("scorehint").textContent=has?"Mis à jour en direct avec les résultats officiels.":"Le classement bouge dès que l’organisateur saisit les résultats dans « Officiel ».";
-  $("rows").innerHTML=res.length?res.map((r,i)=>`<div class="row ${has&&i===0&&r.pt>0?"first":""}"><div class="pos">${has&&i===0&&r.pt>0?"👑":i+1}</div><div><div class="nm">${esc(r.n)}${r.n===me?" (moi)":""}</div><div class="det">${r.pick!=null?"Sa Miss France : Miss "+esc(C[r.pick][0]):"Podium pas encore choisi"}${has?` · Top 15 : ${r.a} · Top 5 : ${r.b}${r.w?" · Miss France trouvée !":""}`:""}</div></div><div class="pt">${r.pt}</div></div>`).join(""):`<div class="row"><div></div><div>Aucun joueur pour l’instant.</div><div></div></div>`;
+  $("rows").innerHTML=res.length?res.map((r,i)=>`<div class="row ${has&&i===0&&r.pt>0?"first":""}"><div class="pos">${has&&r.pt>0&&i<3?["👑","🥈","🥉"][i]:i+1}</div><div><div class="nm">${esc(r.n)}${r.n===me?" (moi)":""}</div><div class="det">${r.pick!=null?"Sa Miss France : Miss "+esc(C[r.pick][0]):"Podium pas encore choisi"}${has?` · Top 15 : ${r.a} · Top 5 : ${r.b}${r.w?" · Miss France trouvée !":""}`:""}</div></div><div class="pt">${r.pt}</div></div>`).join(""):`<div class="row"><div></div><div>Aucun joueur pour l’instant.</div><div></div></div>`;
 }
 
 function firstStep(p){clean(p);return p.t15.length<15?"t15":p.t5.length<5?"t5":"rank"}
@@ -208,7 +242,13 @@ $("grid").addEventListener("click",e=>{
   else if(added&&step==="t5"&&p.t5.length===5&&p.rank.length<5)step="rank";
   if(view==="off")offDirty=Date.now();else keep();
   render();push();
+  if(added&&step==="rank"&&p.rank[0]===i)confetti();
 });
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cols=["#ff4f9a","#ffd66b","#ff9cc8","#fff","#d4a23a"];
+  for(let k=0;k<60;k++){const e=document.createElement("span");e.className="cf";e.style.left=Math.random()*100+"vw";e.style.background=cols[k%5];e.style.setProperty("--x",(Math.random()*160-80)+"px");e.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+}
 const join=async()=>{
   const v=$("newname").value.trim().slice(0,20);if(!v){msg("Écris d’abord ton prénom.");return}
   if(srv.players[v]&&!confirmName){confirmName=v;msg(`« ${v} » existe déjà. Si c’est toi, touche encore « Je joue ! ». Sinon, change de prénom.`);return}
