@@ -54,6 +54,12 @@ section.score .share{margin:18px 0 6px;text-align:center}
 #sharemsg{margin:10px 0 0;font-size:14px;color:#ffe3f0}
 #shareimg{display:block;width:min(320px,80%);margin:12px auto 0;border-radius:16px;box-shadow:0 8px 24px #0006}
 #shareimg[hidden]{display:none}
+.c.ok{border-color:#d4a23a;background:radial-gradient(circle at 15% 25%,#fff 0 2px,transparent 3px),radial-gradient(circle at 70% 20%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 40% 75%,#fff 0 2px,transparent 3px),radial-gradient(circle at 85% 70%,#fff 0 1.5px,transparent 2.5px),linear-gradient(135deg,#ffe08a,#f6c343 45%,#ffd66b 60%,#e8a92a);background-size:60px 50px,70px 60px,55px 65px,65px 55px,100% 100%;box-shadow:0 0 0 3px #ffd66b88,0 8px 22px #d4a23a77;animation:gl 1.6s ease-in-out infinite alternate}
+.c.ok .n{color:#5a3a00}
+.c.ok::before{content:"✨";position:absolute;right:6px;bottom:4px;font-size:22px}
+.c.ok5{box-shadow:0 0 0 4px #ff4f9a,0 8px 26px #ff4f9a88}
+.c.out{opacity:.45;filter:grayscale(.8)}
+@keyframes gl{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:8px -6px,-6px 8px,6px 6px,-8px -4px,0 0}}
 @keyframes cf{to{transform:translate(var(--x),105vh) rotate(720deg)}}
 </style>
 </head>
@@ -210,6 +216,7 @@ function render(){
   else{list=p.t5;h=!p.t5.length?"Le Top 5 n’est pas encore choisi.":ed?"Touche dans l’ordre : Miss France, puis les dauphines 1 à 4.":`Podium de ${who}.`}
   if(!ed&&view!=="off")h+=" (lecture seule)";
   if(view==="off"&&!code)h+=" Seul l’organisateur peut les saisir.";
+  if(view!=="off"&&srv.off.t15.length)h+=" ✨ Doré pailleté = qualifiée · bordure rose = dans le Top 5 · grisé = éliminée";
   $("hint").textContent=h;
   $("reset").hidden=!ed;
   const arr=p[step],max=step==="t15"?15:5;
@@ -218,7 +225,9 @@ function render(){
     let tag="";
     if(step==="rank"&&pos>-1)tag=RANK[pos];else if(step!=="rank"&&sel)tag=step==="t15"?"Top 15":"Top 5";
     const dim=(ed&&!sel&&arr.length>=max)||(!ed&&step==="t15"&&!sel&&p.t15.length);
-    return `<button class="c ${sel?"sel":""} ${pos===0&&step==="rank"?"win":""} ${dim?"dim":""}" data-c="${i}" type="button" ${ed?"":"aria-disabled=\"true\""}><div class="r">Miss ${esc(C[i][0])}</div><div class="n">${esc(C[i][1])}</div>${tag?`<span class="tag">${tag}</span>`:""}</button>`}).join("");
+    const O=srv.off;let mk="";
+    if(view!=="off"&&O.t15.length){if(O.t15.includes(i))mk=O.t5.includes(i)?"ok ok5":"ok";else if(O.t15.length>=12)mk="out"}
+    return `<button class="c ${sel?"sel":""} ${mk} ${pos===0&&step==="rank"?"win":""} ${dim?"dim":""}" data-c="${i}" type="button" ${ed?"":"aria-disabled=\"true\""}><div class="r">Miss ${esc(C[i][0])}</div><div class="n">${esc(C[i][1])}</div>${tag?`<span class="tag">${tag}</span>`:""}</button>`}).join("");
   scores();
 }
 
