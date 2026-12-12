@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronostics Miss France 2027</title>
+<meta name="claude:search" content="Grille de pronostics interactive pour la soirée Miss France 2027 avec les 31 candidates régionales. Chaque joueur choisit son Top 15, son Top 5 puis son podium depuis son téléphone ; tout le monde voit les pronostics des autres et le classement en direct. Style rose et doré très girly, avec des couronnes. Jeu de pronostics entre amis, ballot, bulletin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff0f6,#2a0f1e);--card:light-dark(#ffffff,#3d1730);--ink:light-dark(#4a1236,#ffe3f0);--soft:light-dark(#a8487c,#f4a6cb);--pink:#ff4f9a;--pink2:light-dark(#ffc2dc,#6b2350);--gold:#d4a23a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Quicksand,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(160deg,#ff7eb6,#ff4f9a 55%,#e8317f);color:#fff;text-align:center;padding:28px 16px 34px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 30%,#fff6 0 2px,transparent 3px),radial-gradient(circle at 80% 20%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 65% 75%,#fff6 0 1.5px,transparent 3px),radial-gradient(circle at 30% 80%,#fff7 0 2px,transparent 3px);background-size:180px 140px;pointer-events:none}
+.crowns{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.crowns svg{filter:drop-shadow(0 3px 6px #9c1d5a66)}
+h1{font:400 clamp(46px,11vw,80px)/1 "Great Vibes",cursive;margin:6px 0 0;text-shadow:0 3px 12px #9c1d5a55}
+.sub{font-weight:700;letter-spacing:.02em;font-size:18px;margin-top:6px}
+.sub b{color:#ffe08a}
+</style>
+<header>
+  <div class="crowns" aria-hidden="true">
+    <svg width="46" height="38" viewBox="0 0 64 52"><path d="M4 44 L8 14 L20 28 L32 6 L44 28 L56 14 L60 44 Z" fill="#ffd66b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="4" y="42" width="56" height="8" rx="3" fill="#f2b632" stroke="#fff" stroke-width="2"/><circle cx="32" cy="6" r="4" fill="#fff"/><circle cx="8" cy="14" r="3.5" fill="#fff"/><circle cx="56" cy="14" r="3.5" fill="#fff"/><circle cx="32" cy="32" r="4" fill="#ff4f9a" stroke="#fff" stroke-width="1.5"/></svg>
+    <svg width="86" height="70" viewBox="0 0 64 52"><path d="M4 44 L8 14 L20 28 L32 6 L44 28 L56 14 L60 44 Z" fill="#ffd66b" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="42" width="56" height="8" rx="3" fill="#f2b632" stroke="#fff" stroke-width="1.5"/><circle cx="32" cy="6" r="4" fill="#fff"/><circle cx="8" cy="14" r="3.5" fill="#fff"/><circle cx="56" cy="14" r="3.5" fill="#fff"/><circle cx="20" cy="36" r="3" fill="#7fd3ff" stroke="#fff"/><circle cx="32" cy="32" r="4.5" fill="#ff4f9a" stroke="#fff" stroke-width="1.5"/><circle cx="44" cy="36" r="3" fill="#7fd3ff" stroke="#fff"/></svg>
+    <svg width="46" height="38" viewBox="0 0 64 52"><path d="M4 44 L8 14 L20 28 L32 6 L44 28 L56 14 L60 44 Z" fill="#ffd66b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="4" y="42" width="56" height="8" rx="3" fill="#f2b632" stroke="#fff" stroke-width="2"/><circle cx="32" cy="6" r="4" fill="#fff"/><circle cx="8" cy="14" r="3.5" fill="#fff"/><circle cx="56" cy="14" r="3.5" fill="#fff"/><circle cx="32" cy="32" r="4" fill="#ff4f9a" stroke="#fff" stroke-width="1.5"/></svg>
+  </div>
+  <h1>Miss France 2027</h1>
+  <div class="sub">Nos pronostics · <b>31 candidates</b> · samedi 12 décembre</div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:2px dashed var(--pink2)}
+.live{font-size:13px;font-weight:700;color:var(--soft);margin:0 4px 6px}
+.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#999;margin-right:6px}
+.live.ok i{background:#2ecc71;box-shadow:0 0 0 3px #2ecc7133}
+.players{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;border:2px solid var(--pink);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.chip.on{background:var(--pink);color:#fff}
+.chip.off{border-color:var(--gold)}
+.chip.off.on{background:var(--gold);color:#fff}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;font:inherit;font-size:16px;border:2px solid var(--pink2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px}
+.btn{border:0;background:var(--pink);color:#fff;border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--soft);border:2px solid var(--pink2)}
+.msg{margin:6px 4px 0;font-size:13px;font-weight:700;color:var(--pink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.step{border:0;border-radius:14px;padding:8px 4px;min-height:52px;background:var(--pink2);font-weight:700;line-height:1.2}
+.step small{display:block;font-weight:600;opacity:.8;font-size:13px}
+.step.on{background:var(--pink);color:#fff;box-shadow:0 4px 14px #ff4f9a55}
+[hidden]{display:none!important}
+</style>
+<div class="bar"><div class="wrap">
+  <p class="live" id="live"><i></i>Connexion…</p>
+  <div class="players" id="players"></div>
+  <div class="add" id="join"><input id="newname" placeholder="Ton prénom pour jouer…" maxlength="20" aria-label="Ton prénom" enterkeyhint="done"><button class="btn" id="addb" type="button">Je joue !</button></div>
+  <div class="add" id="codebox" hidden><input id="code" inputmode="numeric" maxlength="8" placeholder="Code organisateur" aria-label="Code organisateur"><button class="btn" id="codeb" type="button">Valider</button></div>
+  <p id="msg" class="msg">Si rien ne réagit quand tu touches, ouvre la page dans Chrome ou Safari.</p>
+  <div class="steps" id="steps"></div>
+</div></div>
+
+<style>
+main{padding:16px 0 40px}
+.hint{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.hint p{margin:0;color:var(--soft);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.c{position:relative;text-align:left;border:2px solid transparent;background:var(--card);border-radius:18px;padding:12px 12px 12px 14px;min-height:76px;box-shadow:0 2px 10px #ff4f9a1f;transition:transform .15s}
+.c:active{transform:scale(.97)}
+.c .r{font-weight:700;line-height:1.25;font-size:17px}
+.c .n{font-size:13px;font-weight:600;color:var(--pink);margin-top:2px}
+.c.sel{border-color:var(--pink);background:linear-gradient(135deg,var(--card),var(--pink2))}
+.c .tag{position:absolute;top:-9px;right:-6px;background:var(--pink);color:#fff;border-radius:999px;font-size:13px;font-weight:700;padding:2px 9px;white-space:nowrap}
+.c.win{border-color:var(--gold);box-shadow:0 0 0 3px #d4a23a55,0 6px 18px #d4a23a55}
+.c.win .tag{background:var(--gold)}
+.c.dim{opacity:.4}
+</style>
+<main class="wrap">
+  <div class="hint"><p id="hint"></p><button class="btn ghost" id="reset" type="button">Effacer cette étape</button></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+.score{background:var(--pink);color:#fff;padding:28px 0 36px}
+.score h2{font:400 44px/1.05 "Great Vibes",cursive;margin:0 0 4px}
+.score p{margin:0 0 16px;opacity:.92}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:#ffffff26;border-radius:14px;padding:10px 14px}
+.row .pos{font-weight:700;font-size:20px;width:1.6em}
+.row .nm{font-weight:700}
+.row .det{font-size:13px;opacity:.9}
+.row .pt{font-weight:700;font-size:22px}
+.row.first{background:#fff;color:#c2185b}
+.rules{font-size:13px;opacity:.9;margin-top:14px}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:16px}
+</style>
+<section class="score"><div class="wrap">
+  <h2>Le classement des joueurs</h2>
+  <p id="scorehint"></p>
+  <div class="rows" id="rows"></div>
+  <div class="rules">Points : 1 par Miss trouvée dans le Top 15 · 2 par Miss dans le Top 5 · 5 pour la bonne Miss France · 1 par dauphine à la bonne place.</div>
+</div></section>
+<footer>Liste des candidates d’après la presse (Konbini). Les pronostics sont partagés en direct avec tous ceux qui ont l’adresse. <button class="btn ghost" id="quit" type="button">Changer de prénom</button></footer>
+
+<script>
+{
+const C=[["Alsace","Chiara Blazevic"],["Aquitaine","Solène Videau"],["Auvergne","Lina Berthelier"],["Bourgogne","Ilona Perrot"],["Bretagne","Margot Ferré-Bernard"],["Centre-Val de Loire","Justine Bourrelier"],["Champagne-Ardenne","Céline Leduc"],["Corse","Satine Nomary"],["Côte d'Azur","May Haoues"],["Franche-Comté","Emma Ninot"],["Guadeloupe","Julia Désirée"],["Guyane","Sandra Justine"],["Île-de-France","Camilla Alash"],["Languedoc","Candice Gauch"],["Limousin","Élise Escuriol"],["Lorraine","Léane Froment"],["Martinique","Maureen Lucea-Merlin"],["Mayotte","Emma Saïd Issouf"],["Midi-Pyrénées","Carla Rachaïl"],["Nord-Pas-de-Calais","Shana Mendes"],["Normandie","Pauline Gourlez"],["Nouvelle-Calédonie","Lana Prost"],["Pays de la Loire","Maëlle Hamon"],["Picardie","Marie Villez"],["Poitou-Charentes","Mandy Goudal"],["Provence","Ophélie Vitalbo"],["Réunion","Laëtitia Roguet"],["Rhône-Alpes","Julia Grid-Costantino"],["Roussillon","Juliette Gauthier"],["Saint-Martin et Saint-Barthélemy","Naïla Parotte"],["Tahiti","Leia Diard"]];
+const RANK=["Miss France 👑","1re dauphine","2e dauphine","3e dauphine","4e dauphine"];
+const API="api.php",KEY="mf2027-live";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blank=()=>({t15:[],t5:[],rank:[]});
+const $=id=>document.getElementById(id);
+let L={};try{L=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let me=L.name||"",mine=L.picks||blank(),code=L.code||"";
+let srv={players:{},off:blank()},off=blank(),view=me?"me":"off",step="t15",offDirty=0,loaded=false,saveT=0;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({name:me,picks:mine,code}))}catch(e){}};
+const msg=t=>$("msg").textContent=t;
+
+function clean(p){p.t5=p.t5.filter(i=>p.t15.includes(i));p.rank=p.rank.filter(i=>p.t5.includes(i))}
+const target=()=>view==="me"?mine:view==="off"?off:(srv.players[view]||blank());
+const editable=()=>view==="me"?!!me:view==="off"?!!code:false;
+
+async function call(body){
+  const r=await fetch(API+(body?"":"?a=state&t="+Date.now()),body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
+  const j=await r.json();if(j.err)throw new Error(j.err);return j;
+}
+function got(j){
+  srv={players:j.players||{},off:j.off||blank()};
+  if(!offDirty||Date.now()-offDirty>6000){off=JSON.parse(JSON.stringify(srv.off));offDirty=0}
+  if(me&&!loaded&&srv.players[me]&&!mine.t15.length){const p=srv.players[me];mine={t15:p.t15,t5:p.t5,rank:p.rank};keep()}
+  loaded=true;
+  $("live").className="live ok";$("live").lastChild.textContent="En direct · "+Object.keys(srv.players).length+" joueur(s)";
+  render();
+}
+function lost(){$("live").className="live";$("live").lastChild.textContent="Connexion perdue, nouvel essai…"}
+async function poll(){try{got(await call())}catch(e){lost()}}
+function push(){
+  clearTimeout(saveT);
+  saveT=setTimeout(async()=>{
+    try{
+      if(view==="off"){offDirty=Date.now();got(await call({a:"off",code,picks:off}))}
+      else{got(await call({a:"save",name:me,picks:mine}))}
+    }catch(e){if(e.message==="Mauvais code"){code="";keep();msg("Code organisateur incorrect.")}else lost()}
+  },400);
+}
+
+function render(){
+  const p=target();clean(p);const ed=editable();
+  const names=Object.keys(srv.players).filter(n=>n!==me);
+  $("players").innerHTML=(me?`<button class="chip ${view==="me"?"on":""}" data-p="me" type="button">${esc(me)} (moi)</button>`:"")+
+    names.map(n=>`<button class="chip ${view===n?"on":""}" data-p="${esc(n)}" type="button">${esc(n)}</button>`).join("")+
+    `<button class="chip off ${view==="off"?"on":""}" data-p="off" type="button">⭐ Officiel</button>`;
+  $("join").hidden=!!me;
+  $("codebox").hidden=!(view==="off"&&!code);
+  const st=[["t15","Top 15",p.t15.length+"/15"],["t5","Top 5",p.t5.length+"/5"],["rank","Podium",p.rank.length+"/5"]];
+  $("steps").innerHTML=st.map(([k,l,c])=>`<button class="step ${step===k?"on":""}" data-s="${k}" type="button">${l}<small>${c}</small></button>`).join("");
+  let list=C.map((_,i)=>i),h;
+  const who=view==="me"?"toi":view==="off"?"les vrais résultats":view;
+  if(step==="t15")h=ed?`Choisis 15 Miss pour ${who} (${p.t15.length}/15).`:`Top 15 de ${who}.`;
+  else if(step==="t5"){list=p.t15;h=!p.t15.length?"Le Top 15 n’est pas encore choisi.":ed?`Parmi le Top 15, choisis-en 5 (${p.t5.length}/5).`:`Top 5 de ${who}.`}
+  else{list=p.t5;h=!p.t5.length?"Le Top 5 n’est pas encore choisi.":ed?"Touche dans l’ordre : Miss France, puis les dauphines 1 à 4.":`Podium de ${who}.`}
+  if(!ed&&view!=="off")h+=" (lecture seule)";
+  if(view==="off"&&!code)h+=" Seul l’organisateur peut les saisir.";
+  $("hint").textContent=h;
+  $("reset").hidden=!ed;
+  const arr=p[step],max=step==="t15"?15:5;
+  $("grid").innerHTML=list.map(i=>{
+    const sel=arr.includes(i),pos=p.rank.indexOf(i);
+    let tag="";
+    if(step==="rank"&&pos>-1)tag=RANK[pos];else if(step!=="rank"&&sel)tag=step==="t15"?"Top 15":"Top 5";
+    const dim=(ed&&!sel&&arr.length>=max)||(!ed&&step==="t15"&&!sel&&p.t15.length);
+    return `<button class="c ${sel?"sel":""} ${pos===0&&step==="rank"?"win":""} ${dim?"dim":""}" data-c="${i}" type="button" ${ed?"":"aria-disabled=\"true\""}><div class="r">Miss ${esc(C[i][0])}</div><div class="n">${esc(C[i][1])}</div>${tag?`<span class="tag">${tag}</span>`:""}</button>`}).join("");
+  scores();
+}
+
+function scores(){
+  const o=srv.off,has=o.t15.length||o.t5.length||o.rank.length;
+  const all=Object.entries(srv.players).map(([n,p])=>[n,n===me?mine:p]);
+  if(me&&!srv.players[me])all.push([me,mine]);
+  const res=all.map(([n,p])=>{
+    const a=p.t15.filter(i=>o.t15.includes(i)).length,b=p.t5.filter(i=>o.t5.includes(i)).length;
+    let w=0,d=0;p.rank.forEach((id,k)=>{if(o.rank[k]===id){k?d++:w=1}});
+    return{n,a,b,w,pt:a+2*b+5*w+d,pick:p.rank[0]};
+  }).sort((x,y)=>y.pt-x.pt||x.n.localeCompare(y.n));
+  $("scorehint").textContent=has?"Mis à jour en direct avec les résultats officiels.":"Le classement bouge dès que l’organisateur saisit les résultats dans « Officiel ».";
+  $("rows").innerHTML=res.length?res.map((r,i)=>`<div class="row ${has&&i===0&&r.pt>0?"first":""}"><div class="pos">${has&&i===0&&r.pt>0?"👑":i+1}</div><div><div class="nm">${esc(r.n)}${r.n===me?" (moi)":""}</div><div class="det">${r.pick!=null?"Sa Miss France : Miss "+esc(C[r.pick][0]):"Podium pas encore choisi"}${has?` · Top 15 : ${r.a} · Top 5 : ${r.b}${r.w?" · Miss France trouvée !":""}`:""}</div></div><div class="pt">${r.pt}</div></div>`).join(""):`<div class="row"><div></div><div>Aucun joueur pour l’instant.</div><div></div></div>`;
+}
+
+function firstStep(p){clean(p);return p.t15.length<15?"t15":p.t5.length<5?"t5":"rank"}
+$("players").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;view=b.dataset.p;step=firstStep(target());if(!editable()&&view!=="off")step="rank";if(!editable()&&!target().rank.length)step=target().t5.length?"t5":"t15";render()});
+$("steps").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;step=b.dataset.s;render()});
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-c]");if(!b)return;
+  if(!editable()){msg(view==="off"?"Entre le code organisateur pour saisir les résultats.":"Tu ne peux modifier que tes propres pronos.");return}
+  const i=+b.dataset.c,p=target(),arr=p[step],max=step==="t15"?15:5,k=arr.indexOf(i);
+  let added=false;if(k>-1)arr.splice(k,1);else if(arr.length<max){arr.push(i);added=true}
+  clean(p);
+  if(added&&step==="t15"&&p.t15.length===15&&p.t5.length<5)step="t5";
+  else if(added&&step==="t5"&&p.t5.length===5&&p.rank.length<5)step="rank";
+  if(view==="off")offDirty=Date.now();else keep();
+  render();push();
+});
+const join=async()=>{
+  const v=$("newname").value.trim().slice(0,20);if(!v){msg("Écris d’abord ton prénom.");return}
+  if(srv.players[v]&&!confirmName){confirmName=v;msg(`« ${v} » existe déjà. Si c’est toi, touche encore « Je joue ! ». Sinon, change de prénom.`);return}
+  me=v;view="me";if(srv.players[v]){const p=srv.players[v];mine={t15:p.t15,t5:p.t5,rank:p.rank}}else mine=blank();
+  step=firstStep(mine);keep();$("newname").blur();msg(`✓ Bienvenue ${v} ! Choisis ton Top 15.`);render();push();
+};
+let confirmName="";
+$("addb").addEventListener("click",join);
+$("newname").addEventListener("input",()=>confirmName="");
+$("newname").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();join()}});
+const tryCode=async()=>{const v=$("code").value.trim();try{await call({a:"check",code:v});code=v;keep();$("code").value="";msg("✓ Mode organisateur : tu peux saisir les résultats.");render()}catch(e){msg(e.message==="Mauvais code"?"Code incorrect.":"Pas de connexion.")}};
+$("codeb").addEventListener("click",tryCode);
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();tryCode()}});
+$("reset").addEventListener("click",()=>{if(!editable())return;target()[step]=[];clean(target());if(view==="off")offDirty=Date.now();else keep();render();push()});
+$("quit").addEventListener("click",()=>{me="";mine=blank();view="off";keep();msg("Entre ton prénom pour jouer.");render()});
+msg(me?"":"Entre ton prénom pour jouer.");
+render();poll();setInterval(poll,3000);
+}
+</script>
+</body>
+</html>
